@@ -37,10 +37,14 @@ updateProgress();
 
 // Highlight the navigation link for the current section.
 const sections = document.querySelectorAll('main section[id]');
+const dockLinks = document.querySelectorAll('.dock-link');
 const sectionObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
     navLinks.querySelectorAll('a').forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+    });
+    dockLinks.forEach(link => {
       link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
     });
   });
@@ -55,11 +59,19 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
+const dockThemeToggle = document.getElementById("dockThemeToggle");
+const dockThemeIcon = document.getElementById("dockThemeIcon");
+const themeButtons = [themeToggle, dockThemeToggle].filter(Boolean);
 
-if (themeToggle && themeIcon) {
-  themeToggle.addEventListener("click", () => {
-    const isLight = document.body.classList.toggle("light-mode");
-
-    themeIcon.textContent = isLight ? "☾" : "☀";
-  });
+function syncThemeIcons(isLight) {
+  if (themeIcon) themeIcon.textContent = isLight ? "☾" : "☀";
+  if (dockThemeIcon) dockThemeIcon.textContent = isLight ? "☾" : "☼";
 }
+
+syncThemeIcons(document.body.classList.contains('light-mode'));
+themeButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const isLight = document.body.classList.toggle("light-mode");
+    syncThemeIcons(isLight);
+  });
+});
