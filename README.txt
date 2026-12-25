@@ -1,10 +1,11 @@
 SALMAN FARSI — PORTFOLIO WEBSITE
 
 HOW TO RUN
-1. Extract the ZIP file.
-2. Open the salman_portfolio folder.
-3. Double-click index.html, or open the folder in VS Code.
-4. Recommended: use the VS Code Live Server extension.
+1. Install Node.js.
+2. Run `npm install` in this folder.
+3. Run `npm run dev` for local development.
+4. Run `npm run build` to create the deployable `dist` folder.
+5. Run `npm run preview` to preview the production build locally.
 
 BEFORE PUBLISHING — PERSONALIZE THESE ITEMS
 - Replace your.email@example.com with your real email address.
@@ -15,8 +16,9 @@ BEFORE PUBLISHING — PERSONALIZE THESE ITEMS
 - Add links to actual repositories under the relevant project cards when available.
 
 FILES
-index.html  - Portfolio content and structure
-style.css   - Responsive dark theme and visual styling
+index.html  - Portfolio content, structure and Tailwind utility classes
+style.css   - Tailwind import and custom responsive visual styling
 script.js   - Mobile navigation, reveal animations, progress bar and active section
+vite.config.js - Vite configuration with the Tailwind CSS plugin
 
 This is a static front-end portfolio. The mailto contact link opens the visitor's email app; it does not store or submit messages to a server.
